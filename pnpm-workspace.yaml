@@ -1,0 +1,7 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# sharp dipakai next/image untuk optimasi gambar saat build.
+allowBuilds:
+  sharp: true

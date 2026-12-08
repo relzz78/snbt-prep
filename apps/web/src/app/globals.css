@@ -1,0 +1,9 @@
+/* Hallmark · shape: Feature Stack · genre: modern-minimal · theme: Ultraviolet (deal draw 811873, night colourway) · job: sign up · draw: 811873
+ * hero: Counter · nav: edge-aligned bar with a status chip · footer: index columns · imagery: none, the panel is the proof · signature: the BYOK panel in the hero with a live latency readout · ultraviolet: night
+ * axes: light/geometric-sans/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V4 · weakest: P, fixed by letting the panel itself be the argument instead of a paragraph about it */
+@import "../styles/fonts.css";
+@import "../styles/tokens.css";
+@import "../styles/base.css";
+@import "./page.css";
+@import "./panel.css";
