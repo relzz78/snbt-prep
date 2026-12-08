@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: lint, typecheck, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.26.0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Build
+        run: pnpm build
+
+  secrets:
+    name: no committed secrets
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject obvious API keys in tracked files
+        run: |
+          set -e
+          # kunci asli berpola sk-... dengan panjang wajar; stub uji memakai sk-test-123
+          if git grep -nE '\bsk-[A-Za-z0-9]{20,}' -- . ':!*.lock' ':!pnpm-lock.yaml'; then
+            echo "::error::API key terlihat di file yang dilacak. Pindahkan ke .env.local."
+            exit 1
+          fi
+          if git grep -nE '(SUPABASE_SERVICE_ROLE_KEY|VAPID_PRIVATE_KEY)=.+[A-Za-z0-9]' -- . ':!.env.example'; then
+            echo "::error::Secret terlihat di file yang dilacak."
+            exit 1
+          fi
+          echo "Tidak ada secret yang terlihat."
